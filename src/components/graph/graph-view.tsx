@@ -339,6 +339,7 @@ export function GraphView() {
   const [highlightedNodes, setHighlightedNodes] = useState<Set<string>>(new Set())
   const [dismissedInsights, setDismissedInsights] = useState<Set<string>>(new Set())
   const [sigmaKey, setSigmaKey] = useState(0)
+  const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark"))
   const [isResizing, setIsResizing] = useState(false)
   const [legendCollapsed, setLegendCollapsed] = useState(false)
   const [showFilters, setShowFilters] = useState(false)
@@ -505,6 +506,20 @@ export function GraphView() {
     return () => observer.disconnect()
   }, [isResizing])
 
+  useEffect(() => {
+    const html = document.documentElement
+    const observer = new MutationObserver(() => {
+      const dark = html.classList.contains("dark")
+      setIsDark((prev) => {
+        if (prev === dark) return prev
+        setSigmaKey((k) => k + 1)
+        return dark
+      })
+    })
+    observer.observe(html, { attributes: true, attributeFilter: ["class"] })
+    return () => observer.disconnect()
+  }, [])
+
   // Count nodes by type for legend
   const typeCounts = nodes.reduce<Record<string, number>>((acc, n) => {
     acc[n.type] = (acc[n.type] ?? 0) + 1
@@ -665,7 +680,7 @@ export function GraphView() {
               defaultNodeColor: "#94a3b8",
               labelSize: 13,
               labelWeight: "bold",
-              labelColor: { color: "#1e293b" },
+              labelColor: { color: isDark ? "#e2e8f0" : "#1e293b" },
               labelDensity: 0.4,
               labelRenderedSizeThreshold: 6,
               stagePadding: 30,
