@@ -14,7 +14,12 @@ Applica la classe `dark` su `<html>` quando il sistema operativo è in dark mode
 
 Il grafo sigma.js disegna le label su canvas, quindi le varianti `dark:` di Tailwind non lo toccano. È stato aggiunto un observer sulla classe `dark` di `<html>` che forza il remount del SigmaContainer con `labelColor` chiaro quando il tema cambia.
 
-### 3. CLAUDE.md
+### 3. Estensione browser compatibile con Firefox/Zen
+**File:** `extension/manifest.json` (aggiunta chiave `browser_specific_settings`)
+
+Aggiunto il blocco `gecko` necessario perché Firefox (e browser basati su Firefox come Zen) riconosca correttamente l'estensione durante l'installazione manuale. L'estensione originale era Chrome-only; l'API `chrome.*` è supportata come alias in Firefox senza modifiche al codice.
+
+### 4. CLAUDE.md
 **File:** `CLAUDE.md`
 
 Guida per le sessioni di Claude Code (architettura, comandi, convenzioni). Pura documentazione fork-only.
@@ -59,6 +64,29 @@ npm run tauri build
 ```
 
 Genera gli installer nativi (`.dmg`, `.msi`, `.deb`, `.AppImage` a seconda della piattaforma) in `src-tauri/target/release/bundle/`.
+
+## Estensione browser
+
+L'estensione in `extension/` permette di clippare pagine web direttamente nel wiki. Il clip server gira sulla porta 19827 (avviato automaticamente con `npm run tauri dev`).
+
+### Chrome
+
+1. Apri `chrome://extensions`
+2. Attiva **Developer mode**
+3. **Load unpacked** → seleziona la cartella `extension/`
+
+### Firefox / Zen
+
+Firefox richiede estensioni firmate da Mozilla per l'installazione permanente. Per bypassarlo:
+
+1. Apri `about:config` e imposta `xpinstall.signatures.required` → `false`
+2. Genera il pacchetto `.xpi`:
+   ```bash
+   ./extension/build-xpi.sh
+   ```
+3. Apri `about:addons` → ingranaggio → **"Install Add-on From File..."** → seleziona `extension/llm-wiki-clipper.xpi`
+
+> Il `.xpi` va ricreato solo quando modifichi i file in `extension/`, **non** quando ricompili il backend Rust.
 
 ## Manutenzione rispetto a upstream
 

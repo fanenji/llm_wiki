@@ -23,5 +23,11 @@
       "resources": ["Readability.js", "Turndown.js"],
       "matches": ["<all_urls>"]
     }
-  ]
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "llm-wiki-clipper@llm-wiki",
+      "strict_min_version": "109.0"
+    }
+  }
 }
