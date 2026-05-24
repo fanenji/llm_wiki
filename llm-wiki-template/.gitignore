@@ -1,0 +1,28 @@
+# State interno (rigenerabile)
+.llm-wiki/queue/
+.llm-wiki/ingest-cache/
+.llm-wiki/chats/
+.llm-wiki/review/
+.llm-wiki/qmd-index.sqlite
+.llm-wiki/qmd-index.sqlite-*
+.llm-wiki/*.log
+
+# Secrets locali
+.llm-wiki/secrets.json
+.env
+.env.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node (se installi qmd in locale anziché globale)
+node_modules/
